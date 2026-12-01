@@ -83,7 +83,7 @@ export function Report(props: { report: SearchReport }) {
                     <td>{firm.location}</td>
                     <td className="num">{firm.rating}</td>
                     <td className="num">{firm.reviewCount}</td>
-                    <td>{firm.phone}</td>
+                    <td className="nowrap">{firm.phone}</td>
                   </tr>
                 );
               })}
@@ -122,7 +122,7 @@ export function Report(props: { report: SearchReport }) {
                     </td>
                     <td>{s.location}</td>
                     <td>{s.address}</td>
-                    <td>{s.phone}</td>
+                    <td className="nowrap">{s.phone}</td>
                     <td>
                       {s.website.startsWith('http') && (
                         <a href={s.website} target="_blank" rel="noopener noreferrer">

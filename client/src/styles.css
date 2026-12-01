@@ -82,6 +82,9 @@ table {
 .num {
   text-align: right;
 }
+.nowrap {
+  white-space: nowrap;
+}
 .badge {
   margin-right: 0.5rem;
   color: var(--error);

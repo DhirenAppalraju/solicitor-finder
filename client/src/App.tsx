@@ -84,7 +84,7 @@ export function App() {
           </p>
         )}
         {report && <Report report={report} />}
-        {!report && !running && <p className="card muted">No report yet. Check the locations, then choose Run search.</p>}
+        {!report && !running && !error && <p className="card muted">No report yet. Check the locations, then choose Run search.</p>}
       </main>
     </>
   );

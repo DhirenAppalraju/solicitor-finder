@@ -27,6 +27,23 @@ public class SearchController : ControllerBase
     [HttpPost("searches")]
     public async Task<ActionResult<SearchReport>> Search(SearchRequest request, CancellationToken cancellationToken)
     {
+        // a list of only blanks passes [MinLength] but holds nothing to search
+        bool hasLocation = false;
+        foreach (string location in request.Locations)
+        {
+            if (!string.IsNullOrWhiteSpace(location))
+            {
+                hasLocation = true;
+                break;
+            }
+        }
+
+        if (!hasLocation)
+        {
+            ModelState.AddModelError(nameof(request.Locations), "Add at least one location.");
+            return ValidationProblem(ModelState);
+        }
+
         SearchReport report = await _searchService.RunAsync(request.Locations, cancellationToken);
         return Ok(report);
     }
