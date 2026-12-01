@@ -1,0 +1,17 @@
+# dotnet
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# node
+node_modules/
+dist/
+*.local
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

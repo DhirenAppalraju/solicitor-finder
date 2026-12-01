@@ -1,0 +1,33 @@
+using Microsoft.AspNetCore.Mvc;
+using SolicitorFinder.Core;
+
+namespace SolicitorFinder.Api;
+
+[ApiController]
+[Route("api")]
+public class SearchController : ControllerBase
+{
+    private readonly SearchService _searchService;
+    private readonly SearchOptions _options;
+
+    public SearchController(SearchService searchService, SearchOptions options)
+    {
+        _searchService = searchService;
+        _options = options;
+    }
+
+    // GET api/locations
+    [HttpGet("locations")]
+    public ActionResult<List<string>> GetDefaultLocations()
+    {
+        return Ok(_options.DefaultLocations);
+    }
+
+    // POST api/searches; [ApiController] returns 400 for an invalid request
+    [HttpPost("searches")]
+    public async Task<ActionResult<SearchReport>> Search(SearchRequest request, CancellationToken cancellationToken)
+    {
+        SearchReport report = await _searchService.RunAsync(request.Locations, cancellationToken);
+        return Ok(report);
+    }
+}
